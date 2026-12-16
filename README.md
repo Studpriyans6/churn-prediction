@@ -18,15 +18,15 @@ Source: https://www.kaggle.com/datasets/blastchar/telco-customer-churn
 
 | Model               | Precision (Churn) | Recall (Churn) | F1 (Churn) | ROC-AUC |
 |---------------------|-------------------|----------------|------------|---------|
-| Logistic Regression | 0.51              | 0.79           | 0.62       | 0.84    |
-| Random Forest       | 0.52              | 0.72           | 0.60       | 0.82    |
+| Logistic Regression | 0.50              | 0.79           | 0.62       | 0.84    |
+| Random Forest       | 0.57              | 0.55           | 0.56       | 0.82    |
 
-Logistic Regression had the higher recall and ROC-AUC, so it catches more churning customers. Random Forest was close behind. Top churn drivers (Random Forest) and confusion matrices are in the `.png` files in this repository.
+Logistic Regression caught more churning customers (recall 0.79 vs 0.55), which matters most for this business problem. Random Forest had higher precision (0.57 vs 0.50), meaning fewer of its churn predictions were false alarms. Top churn drivers (Random Forest) and confusion matrices are in the `.png` files in this repository.
 
 ## Conclusion
-Recall on the churn class matters most, because missing a customer who is about to leave is costly. Logistic Regression performed best on this dataset. Limitation: the model is trained on one dataset and may not generalize to other telecom providers.
+Recall on the churn class matters most, because missing a customer who is about to leave is costly. Logistic Regression performed best on recall and ROC-AUC for this dataset. Limitation: the model is trained on one dataset and may not generalize to other telecom providers.
 
 ## How to Run
-1. Open `churn_prediction.ipynb` in Google Colab (colab.research.google.com > File > Upload notebook).
-2. Click **Runtime > Run all**.
-3. The dataset loads automatically from the web.
+1. Install the libraries: `pip install -r requirements.txt`
+2. Run the script: `python churn_prediction.py`
+3. The dataset loads automatically from the web, and the charts are saved as PNG files.
